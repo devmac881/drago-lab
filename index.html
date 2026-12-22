@@ -1,0 +1,809 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=theme-color content="#111110"><title>DRAGO · Training Lab</title>
+<style>
+@font-face{font-family:O;src:url(Oswald_700Bold.ttf);font-display:swap}*{box-sizing:border-box}body{margin:0;background:#111110;color:#fbf7ea;font:16px system-ui;--orange:#ff722f;--grey:#aab6cd;--line:#303e55}main,header,footer{width:min(94%,710px);margin:auto}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:18px 0}header b,h1,h2,h3{font:normal 22px/1.15 O,Impact,sans-serif;letter-spacing:-.5px;margin:0;text-transform:uppercase}header b{font-style:italic}em{color:var(--orange);font-style:inherit}button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);background:#18233a;border-radius:8px;padding:10px;min-width:0}button,select{font-size:14px;font-weight:650;cursor:pointer;min-height:43px}button:active{transform:scale(.97)}button:disabled{opacity:.4}button:hover{border-color:var(--orange)}button:focus-visible,input:focus,textarea:focus{outline:2px solid var(--orange)}.hot,.selected{background:var(--orange);border-color:var(--orange);color:#111110}small,.hint{color:var(--grey);font-size:13px}#saved{font-size:12px;color:#b1ddbc}h1{font-size:clamp(38px,8vw,52px);font-style:italic}.caption{font:bold 11px monospace;color:var(--orange);letter-spacing:1.5px;text-transform:uppercase}.hero{padding:15px 4px 21px}.hero .row{align-items:end;margin:5px 0 14px}.count{font:24px O;white-space:nowrap}.count span{color:var(--grey);font-size:16px}#track{display:flex;gap:3px}#track i{flex:1;height:6px;background:#32415c;border-radius:1px}#track .filled{background:var(--orange)}nav{gap:5px;margin-bottom:14px}nav button{flex:1;font-size:13px;padding:11px 2px}nav .past:not(.selected){color:#9cedbb;border-color:#408563}section{border:1px solid var(--line);background:#101a2e;border-radius:12px;margin-bottom:12px;padding:15px}h2{font-size:24px}h3{font-size:20px}.target{white-space:nowrap;color:var(--orange);font:bold 15px monospace}.sub{margin:9px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:6px}.sub button,.sub select{font-size:13px;padding:6px 10px;min-height:36px}.sets{display:grid;grid-template-columns:24px 1fr 1fr 1.38fr;align-items:center;text-align:center;gap:8px;margin:8px 0}.sets input{width:100%;background:#222f49;font-size:19px;font-weight:bold;padding:10px 3px;text-align:center}.sets input::placeholder{color:#7786a2}.sets label{font:bold 11px monospace;text-transform:uppercase;color:var(--grey)}.sets b{font-size:14px}.recorded b{color:#8bddae}.recorded input{border-color:#447e68}.sets span{font:13px monospace;color:#d0d8e8}.sets span button{padding:6px 2px;width:100%;font-size:12px;min-height:42px;background:none;border:1px dashed #506381}input[type=text],textarea{width:100%;margin-top:6px;font-size:16px}textarea{resize:vertical}.notes{padding:8px 3px 18px}#dock{position:sticky;bottom:0;background:#111110ef;backdrop-filter:blur(12px);z-index:1;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#dock button{min-height:48px}.next{flex:1}footer{border-top:1px solid var(--line);padding:20px 0 44px;flex-wrap:wrap}dialog{color:inherit;background:#101a2e;border:1px solid var(--line);border-radius:16px;width:min(94vw,480px);padding:18px;max-height:86dvh}dialog::backdrop{background:#050913ce}dialog p{line-height:1.5}dialog .row{margin:12px 0}dialog button.wide{width:100%;margin:5px 0;text-align:left}#timer{min-width:100px}.ghost{font-size:13px;margin:0 0 12px;color:#bfccdf}#newdate{color-scheme:dark}#status{color:#ffd19b;font-size:13px}#date{font-weight:bold}#info{line-height:1.5;margin-bottom:12px}#warning{color:#ffae80}#intro{margin:0 0 10px}@media(max-width:430px){header b{font-size:18px}header button,nav button{font-size:12px}section{padding:12px}h2{font-size:21px}.sets{gap:6px}#saved{max-width:76px}.target{font-size:14px}}
+@media(max-width:370px){.sub{flex-wrap:wrap}.sub button,.sub select{padding:6px}.sub small{font-size:12px}.target{font-size:12px}h2{font-size:18px}}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}</style><style>body{--orange:#ff493a;--line:#44433d;--grey:#c2bfb4;background:#111110;color:#fff7e4;--cream:#f6efd9;--red:#d92a1d}
+header{padding:10px 1px}header b{font-style:normal;letter-spacing:.1px}header i{font-style:normal;color:#8b8678}header em{font-size:23px;vertical-align:1px}#saved{font:11px monospace;text-transform:uppercase;letter-spacing:.2px;color:#d2d8b7}
+button,input,textarea,select,dialog{border-radius:3px;background:#242421;color:#fff7e4}
+button{font-weight:700}button:focus-visible,input:focus,textarea:focus{outline-color:#ff6252}
+.poster{position:relative;isolation:isolate;background:#100f0e;overflow:hidden;border-top:3px solid var(--red);border-bottom:1px solid #494538;padding:16px 5%;display:flex;align-items:center;min-height:clamp(138px,34vw,231px)}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100f0e 0%,#100f0e 36%,transparent 59%),url(drago.png) right center/auto 100% no-repeat}
+.eyebrow,.stamp{font:bold clamp(8px,1.6vw,11px) monospace;letter-spacing:1.3px;color:var(--cream)}
+.slogan{font:clamp(34px,8.6vw,65px)/1 O;letter-spacing:-.04em;transform:skew(-8deg);margin:7px 0 13px 3px}.slogan span{color:#ff4433}.stamp{font-size:clamp(7px,1.48vw,10px);letter-spacing:1px}
+.hero{padding:16px 0 12px}.hero .row{margin:4px 0 12px}h1{font-size:clamp(32px,7.8vw,42px);font-style:normal}.caption{color:#d3cbb7}.count{font-family:monospace;font-weight:bold}#track i{height:7px;border-radius:0;background:#47453f}
+.hot,.selected{background:var(--red);border-color:var(--red);color:white}
+nav button{font-family:O;font-weight:normal;letter-spacing:.35px;text-transform:uppercase;font-size:14px;min-height:44px;padding:6px 0}
+nav .past:not(.selected){border-color:#cdc6af;color:var(--cream)}
+section{background:#1a1a18;border-color:#393832;border-radius:3px;border-top:3px solid var(--cream)}
+section .row{gap:6px}section .target{color:#ff7364}section h2{letter-spacing:0}
+.sets input{background:#2a2926;color:white;border-color:#54534d;font-family:monospace}.sets input::placeholder{color:#a9a596}
+.sets span,.ghost{color:var(--cream)}.sets .recorded input,.recorded input{background:#282f21;border-color:#8f9c74}.sets .recorded b,.recorded b{color:#c7e398}#dock{background:#111110f5}#timer{font-family:monospace;color:var(--cream)}
+dialog{background:#191917;border-top:4px solid var(--red)}
+@media(max-width:400px){.poster{padding:12px 4%}.eyebrow,.stamp{letter-spacing:.4px}.poster:before{background-position:center,right -14px center}.slogan{font-size:8.7vw}nav button{font-size:12px}}
+</style>
+<style>.corners{display:flex;gap:4px;margin:0 0 8px}.corners a{flex:1;text-decoration:none;text-align:center;padding:8px;color:#fff2d1;background:#262622;text-transform:uppercase;font:15px O;letter-spacing:2px;border-radius:3px}
+.corners a[aria-current=page]{background:#c22820;color:white}.corners #rocky[aria-current=page]{background:#fac148;color:#0b2237}
+body.rocky{--orange:#ffc54e;--red:#b42120;--grey:#bccadc;--line:#415872;color:#fff4d7;background:#0d2034}
+.rocky .poster{background:#0a1b2b;border-top-color:#ffc54e;border-bottom:3px solid #c63127}
+.rocky .poster:before{background-image:linear-gradient(90deg,#091b2b 4%,#091b2b 37%,transparent 62%),url(rocky.png)}
+.rocky .slogan span,.rocky section .target,.rocky header em{color:#ffc54e}
+.rocky .slogan{transform:skew(-9deg);text-shadow:2px 2px #0d2034}
+.rocky header b{font-style:italic}.rocky header i{color:#ed5246}
+.rocky button,.rocky select,.rocky textarea,.rocky input,.rocky dialog,.rocky .corners a:not([aria-current=page]){background:#19334c;border-color:#466078}
+.rocky section{background:#112943;border-color:#314b63;border-top:3px solid #fff1ce}
+.rocky .sets input{background:#203d5a;border-color:#405f7b}.rocky .sets input::placeholder{color:#9eb0bd}.rocky .recorded input{border-color:#efb544;background:#162f47}.rocky .recorded b{color:#ffc54e}
+.rocky .selected,.rocky .hot{background:#f9bd42;color:#11253a;border-color:#fac148}
+.rocky #dock{background:#0d2034f5}.rocky #track i{background:#38516a}.rocky #track .filled{background:#ffc54e}
+.rocky #timer{background:#b72c25;border-color:#e44137}.rocky .caption{color:#f9cd72}
+.rocky button:hover{border-color:#f9bd42}
+</style><style>#director{width:100%;margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:1.2px;font:16px O;text-transform:uppercase}
+#director:before,#director:after{content:'';background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 8px);width:38px;height:4px}
+#director[aria-pressed=true]{color:var(--orange);border-color:var(--orange)}
+.cut{border-block:1px solid var(--line);margin:6px 0 13px;font-size:14px;line-height:1.46}
+.cut summary{cursor:pointer;color:#ffe3bd;list-style:none;display:flex;align-items:center;justify-content:space-between;font: bold 12px monospace;padding:13px 0;text-transform:uppercase}
+.cut summary::-webkit-details-marker{display:none}
+.cut summary:after{content:'+';font-size:17px}
+.cut[open] summary:after{content:'−'}
+.aside{font-style:italic;color:var(--cream);margin:0 0 13px;padding:9px 12px;border-left:3px solid var(--orange);background:#ffffff09}
+.lines div{display:grid;grid-template-columns:51px auto;gap:8px;margin-bottom:11px}
+.lines b{font:14px O;text-transform:uppercase;color:#ff8176}
+.rocky .lines b{color:#ffcf69}
+.rockline,.rocky .dragline,.quiet .cut,.quiet #precaution{display:none}
+.rocky .rockline{display:inline}
+#precaution{margin:0 0 12px;font-size:13px;line-height:1.4;color:var(--grey)}
+.voice{float:right;margin:5px 6px 5px 10px;font:13px O;min-height:37px;padding:6px 11px}.lines div{clear:both}
+</style><style>#track i.filled{background:var(--orange)}
+#arena,.ringside #info,.ringside #cards,.ringside #director,.ringside #precaution,.ringside .notes{display:none}
+.ringside #arena{display:block}
+#mode{display:flex;gap:5px;margin-bottom:10px}
+#mode button{flex:1;font:15px O;text-transform:uppercase;padding:6px}
+#mode #sound{flex:.75}
+#arena{border:1px solid var(--line);padding:clamp(12px,3vw,21px);background:linear-gradient(135deg,#ffffff0d,transparent 76%),repeating-linear-gradient(-45deg,transparent 0 6px,#ffffff03 6px 7px);border-top:3px solid var(--orange)}
+.slab,.aim,.step label,.onDeck{font: bold 11px monospace;text-transform:uppercase;letter-spacing:1px;color:var(--grey)}
+.stubs{display:flex;gap:6px;transform:skew(-16deg);margin:10px 2px 18px}
+.stubs i{flex:1;height:10px;background:var(--line)}.stubs .won{background:var(--orange)}.stubs .live{background:var(--cream)}
+.fightname,.versus{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fightname h2,.victory h2,.result h2{font:clamp(27px,6.3vw,42px)/1.12 O;letter-spacing:-.6px;margin:5px 0}
+.aim{color:var(--orange);text-align:right}.aim strong{display:block;font:26px O;white-space:nowrap}
+.versus{color:var(--grey);font-size:14px;margin:6px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.versus button,#verdict button{background:transparent;text-decoration:underline;border:0;padding:6px;color:var(--cream)}
+.pad{display:flex;gap:12px;margin:12px 0 8px}.step{flex:1;min-width:0}.step label{display:block;letter-spacing:.15px;margin:0 0 7px}
+.step div{display:grid;grid-template-columns:27% 46% 27%}.step button,.step input{font:24px O;text-align:center;padding:0;height:54px;border-radius:0}.step input{width:100%;background:#0004;color:var(--cream);border-inline:0}
+.strike{width:100%;margin-top:14px;font:21px O;text-transform:uppercase;letter-spacing:1px;min-height:55px;box-shadow:inset 0 -4px #0002}
+.onDeck{text-align:center;margin-top:13px;letter-spacing:.3px}
+#verdict{font-size:14px;color:var(--cream);text-align:center}#verdict:not(:empty){margin-top:10px;border-top:1px dashed var(--line);padding-top:5px}
+.victory,.result{text-align:center;padding:14px 2px}.result{background:#ffffff08;border:1px solid var(--line);margin:8px 0 14px}.result .row{justify-content:space-evenly;font:11px monospace;text-transform:uppercase}.result b{display:block;color:var(--orange);font:28px O}
+.victory em{font-size:24px}.victory p{color:var(--grey)}
+#restbar:not([hidden]){display:flex;align-items:center;gap:8px;background:#282723;padding:6px 10px;margin-bottom:8px;border:1px solid var(--line);font:14px O;color:#fff7e4}
+#restbar div{flex:1;background:#ffffff20}#restfill{display:block;height:6px;background:var(--orange)}
+#restbar button{min-height:38px;padding:5px 10px}
+#quickRap{display:none}.ringside.arms #quickRap{display:block;width:100%;margin-top:10px}
+.ringside #status{margin-top:8px}
+@media(max-width:365px){.pad{flex-direction:column}.step div{grid-template-columns:22% 56% 22%}#mode button{font-size:13px}.slab{font-size:10px}}
+</style><body class="ringside"><style>.labbar,.feedback,.chips{display:flex;gap:5px;margin:6px 0;align-items:center}.labbar button,.feedback>div,.chips button{flex:1}.labbar button{font:15px O;text-transform:uppercase;color:var(--cream);background:transparent}
+.labbar button:first-child{color:var(--orange);border-color:var(--orange)}.chips button{padding:5px}.chips button[aria-pressed=true]{background:var(--cream);color:#111}
+.labnote{font:13px/1.45 system-ui;color:var(--grey);margin:9px 0}.lab input,.lab select{width:100%;font-size:16px}.builder{display:grid;grid-template-columns:1.6fr .7fr 1fr;align-items:center;gap:7px;margin-top:6px;font-size:14px}.lab summary{cursor:pointer;margin:15px 0}.lab #delay{width:100px}
+#arm{font-size:17px;border:1px dashed var(--orange);background:transparent;color:var(--cream)}.lab h3{margin-top:20px}.lab .row{flex-wrap:wrap}#autoOut{margin:8px 0;color:var(--cream)}
+@media(max-width:380px){.feedback{display:block}.builder input{padding:8px 3px}}
+</style><header><b id="brand"><em>★</em> DRAGO <i>/</i> LAB</b><span id=saved></span><button onclick="historyList()">Sessions ↗</button></header>
+<main><div class="corners"><a href="#rocky" id="rocky">★ Rocky</a><a href="#drago" id="drago">★ Drago</a></div><div class=poster><div><div class=eyebrow>SPORT SCIENCE &nbsp; / &nbsp; 1985</div><div class=slogan>I MUST<br><span>BREAK YOU.</span></div><div class=stamp>IVAN DRAGO &nbsp; ★ &nbsp; TRAINING LOG</div></div></div><div class=hero><div class=caption id=date></div><div class=row><h1 id=title></h1><div class=count id=count></div></div><div id=track></div></div>
+<nav id=tabs></nav><div class=labbar><button onclick="lab(groups[db.b].find(i=>now().items[i].sets.length))">◩ Lab</button><button onclick="builder()">Plan +</button><button onclick="trials()">Rest trial</button></div><div id=mode><button id=fight class=selected onclick="switchView(true)">Ringside</button><button id=book onclick="switchView(false)">Log</button><button onclick="review()">Scorecard</button><button id=sound aria-pressed=false onclick="toggleBell()">Bell off</button></div>
+<div id=restbar hidden>REST <b id=seconds></b><div><i id=restfill></i></div><button onclick="end+=15000;tick()">+15s</button><button onclick="rest()">Skip</button></div>
+<div id=arena></div><button id=quickRap onclick="switchView(false);document.querySelector('.rap').scrollIntoView({block:'center'})">Review curl video · RAP Sheet ↗</button>
+<div class=hint id=info></div><button id=director onclick="switchNotes(true)">Director’s Cut</button><p id=precaution>Keep breathing. Stop if a movement hurts and check with your coach.</p><div id=cards></div>
+<div class=notes><label class=hint>Block notes<textarea id=note rows=2 placeholder="Machine, bench setting, form, reps left…"></textarea></label></div><div id=status role=status></div>
+<div id=dock class=row><button id=back aria-label="Previous block" onclick="move(-1)">←</button><button id=timer onclick="rest()">Rest 90s</button><button class="hot next" id=next onclick="move(1)"></button></div></main>
+<footer><small><span id="edition">DRAGO</span> / Private · This browser only</small><button onclick="download()">Export sets CSV ↓</button></footer>
+<dialog id=modal><div class=row><h2 id=heading></h2><button onclick="modal.close()" aria-label="Close">×</button></div><div id=panel></div></dialog>
+<style>.rap{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;line-height:1.5}
+.rap p,.rap small{color:var(--grey)}.rr{display:flex;justify-content:space-between;gap:4px;align-items:center;margin:10px 0}.rr button{flex:1}
+.ticket{background:#f6efd9;color:#23201d;margin:14px 0;padding:16px;font:13px/1.5 monospace;border-bottom:4px dashed #887f6a}
+.ticket h2{margin:7px 0 12px;color:#23201d}.ticket p{color:#9b2016;margin-bottom:0;border-top:1px dashed;padding-top:10px}
+.rap video,.rap canvas,.rap input[type=file]{width:100%;display:block;margin:10px auto}.rap video{max-height:32vh}.rap canvas{cursor:crosshair;max-width:340px}.rap input[type=checkbox]{width:auto}.rap summary{cursor:pointer}.rap h3{margin-top:14px}#warning{color:var(--orange)}
+</style><script>const curls=(s=now())=>s.items[7], profiles=(j,s=now())=>curls(s).rap?.[j]||[]
+const fmt=x=>x.toFixed(2)
+function receipt(){
+ let item=curls(),count=0,matched=0,delta=0,flags=0
+ let lines=item.sets.map(([w,n],j)=>{
+  if(!(w>0&&n>0))return ''
+  count+=+n
+  const p=profiles(j),prev=prior()&&curls(prior()),old=prev?.sets[j]
+  flags+=p.filter(r=>r.flag).length
+  if(old&&old[1]>0&&+w===+old[0]&&item.unit===prev.unit){matched++;delta+=n-old[1]}
+  return '<div class="rr"><span>0'+(j+1)+' · '+w+' '+item.unit+' × '+n+'</span><span>'+p.length+' timed</span></div>'
+ }).join('')
+ return '<div class="ticket"><b>BALLPARK INSTRUMENTS / 01</b><h2>Curl receipt · #'+(db.idx+1)+'</h2>'+lines+'<div class="rr"><strong>'+count+' RAPs per arm</strong><span>'+flags+' flagged</span></div>'+
+ (matched?((matched===item.sets.length&&matched===curls(prior()).sets.length)?'Vs. previous · ':'Partial comparison · ')+(delta>0?'+':'')+delta+' RAP'+(Math.abs(delta)===1?'':'s')+' across '+matched+' matched set'+(matched===1?'':'s')+'.':'No matching load and set in the previous session.')+
+ '<p>Adaptation · Pending verification</p></div>'
+}
+function rapCard(){
+ return '<div class="rap"><h2><em>01 /</em> RAP Sheet</h2><p>Log curls per arm above. Review one arm from a side video. The clip stays on your device. Only measurements are saved.</p><div class="rr" style="flex-wrap:wrap">'+curls().sets.map((_,j)=>'<button onclick="studio('+j+')">Set '+(j+1)+' ↗</button>').join('')+'</div><div id="receipt">'+receipt()+'</div><button onclick="rapCSV()">Export RAPs ↓</button></div>'
+}
+let scanID=0,proposals=[]
+function locate(data,w){
+ let x=0,y=0,n=0,yy=0
+ for(let i=0;i<data.length;i+=4){
+  let g=data[i+1],r=data[i],b=data[i+2]
+  if(g>95&&g>r*1.3+12&&g>b*1.25+12){
+   const v=Math.floor(i/4/w);n++;x+=i/4%w;y+=v;yy+=v*v
+  }
+ }
+ let h=data.length/4/w
+ if(n<5||n>w*h*.08||yy/n-(y/n)**2>(h*.075)**2)return null
+ return {x:x/n/w,y:y/n/h}
+}
+function cycles(samples){
+ if(samples.length<8||samples.filter(p=>!p).length>samples.length*.12)return []
+ let a=samples.filter(Boolean),ys=a.map(p=>p.y),max=Math.max(...ys),min=Math.min(...ys),span=max-min
+ if(span<.12)return []
+ let out=[],bottom=null,top=null,returning=false,prev
+ for(let p of a){
+  if(prev&&(p.t-prev.t>.39||Math.abs(p.y-prev.y)>.36)){bottom=top=null;returning=false}
+  prev=p
+  if(!bottom){if(p.y>max-span*.23)bottom=p;continue}
+  if(!top){
+   if(p.y>bottom.y)bottom=p
+   if(p.y<min+span*.27)top=p
+  }else if(!returning){
+   if(p.y<top.y)top=p
+   if(p.y>max-span*.22)returning=p
+  }else{
+   if(p.y>returning.y)returning=p
+   if(p.y<returning.y-span*.12){
+    if(top.t-bottom.t>=.24&&returning.t-top.t>=.24)out.push([bottom,top,returning])
+    bottom=returning;top=p.y<min+span*.27?p:null;returning=false
+   }
+  }
+ }
+ if(returning&&top.t-bottom.t>=.24&&returning.t-top.t>=.24)out.push([bottom,top,returning])
+ return out
+}
+function seekFrame(v,t){
+ if(Math.abs(v.currentTime-t)<.002&&!v.seeking&&v.readyState>=2)return Promise.resolve()
+ return new Promise((resolve,reject)=>{
+  let done=()=>{clearTimeout(timer);resolve()},timer=setTimeout(()=>{v.removeEventListener('seeked',done);reject()},4000)
+  v.addEventListener('seeked',done,{once:true});v.currentTime=t
+ })
+}
+async function scanVideo(){
+ const id=++scanID,v=$('vid'),o=$('autoOut'),start=v.currentTime,stop=Math.min(start+60,v.duration-.02)
+ v.pause();proposals=[]
+ if(!Number.isFinite(v.duration)||stop-start<1){o.textContent='Choose a longer segment.';return}
+ const c=document.createElement('canvas'),w=c.width=192,h=c.height=Math.round(w*v.videoHeight/v.videoWidth),ctx=c.getContext('2d',{willReadFrequently:true}),a=[]
+ try{
+ for(let t=start;t<=stop;t+=.125){
+  await seekFrame(v,t);if(id!==scanID)return
+  ctx.drawImage(v,0,0,w,h)
+  let pos=locate(ctx.getImageData(0,0,w,h).data,w)
+  a.push(pos?{t:+t.toFixed(3),...pos}:null)
+  if(a.length%4===1)o.textContent='Scanning · '+Math.floor(100*(t-start)/(stop-start))+'%'
+ }
+ if(id!==scanID)return
+ proposals=cycles(a);v.currentTime=start
+ if(!proposals.length){o.textContent='No reliable full cycles found. Check marker visibility or mark manually.';return}
+ o.innerHTML='<svg viewBox="0 0 320 110" width="100%"><polyline stroke="var(--orange)" fill="none" stroke-width="2" points="'+a.filter(Boolean).map(p=>[320*(p.t-start)/(stop-start),p.y*110]).join(' ')+'"/></svg><p>'+proposals.length+' candidates · vertical position over time. Save in order. No video stored.</p>'+proposals.map(([b,t,r],j)=>'<div class=rr><button onclick="previewCycle('+j+')">▶ '+fmt(b.t)+'s</button><span>↑'+fmt(t.t-b.t)+' ↓'+fmt(r.t-t.t)+'</span><button onclick="acceptCycle('+j+',this)">Save</button></div>').join('')
+ }catch{if(id===scanID)o.textContent='Could not read frames. Try manual marking.'}
+}
+async function previewCycle(j){
+ const v=$('vid'),r=proposals[j];v.pause();v.currentTime=r[0].t
+ try{await v.play();let stop=()=>{if(v.paused)return;if(v.currentTime>=r[2].t)v.pause();else requestAnimationFrame(stop)};stop()}catch{$('warning').textContent='Use video controls for playback.'}
+}
+function acceptCycle(j,btn){
+ let count=profiles(setNo).length
+ if(marks.length){$('warning').textContent='Finish or undo the manual marks first.';return}
+ marks=proposals[j].map(m=>({...m,method:'green marker'}));commitRap()
+ if(profiles(setNo).length>count){btn.disabled=true;btn.textContent='Saved'}
+ else{marks=[];btn.textContent='Check log'}
+}
+
+let clip,marks=[],setNo
+function clearClip(){scanID++;if(clip)URL.revokeObjectURL(clip);clip=null}
+function studio(j){lastPlay=null;notice="";
+ setNo=j;marks=[];clearClip()
+ show('RAP Sheet / Set '+(j+1),`<div class=rap>
+ <details><summary>Soundcheck · filming guide</summary><p>Use a fixed, level side view. Keep shoulder, elbow and dumbbell visible. Use the same arm and bench setting each time. Work through the set in order. Times come from your marks. Angles are projected estimates.</p></details>
+ <input type=file accept="video/*" aria-label="Choose set video" onchange="openClip(this)">
+ <div id=film hidden><video id=vid playsinline controls muted></video><details><summary>Automatic RAP timing · beta</summary>
+<p>Use a fixed side view with a single bright green marker visible on the moving dumbbell. Start paused at the bottom. Scan up to 60 seconds. Review the vertical path and tap a cycle to preview before saving. Times are approximate. Joint angles still need manual marks.</p>
+<button onclick="scanVideo()">Scan from here</button> <button onclick="scanID++;$('autoOut').textContent='Stopped'">Stop</button>
+<div id=autoOut role=status></div></details>
+
+ <div class=rr><button onclick="nudge(-.05)">−50 ms</button><output id=clock></output><button onclick="nudge(.05)">+50 ms</button></div>
+ <button class="hot wide" id=mark onclick="stamp()">Mark bottom</button>
+ <div id=points></div>
+ <button onclick="undoMark()">Undo mark</button>
+ <label><input type=checkbox id=flag> Flag form</label>
+ <button class="wide" id=commit onclick="commitRap()" disabled>Save RAP</button></div>
+ <div role=status id=warning></div><div id=traces></div></div>`)
+ drawTraces()
+}
+function openClip(el){
+ clearClip();$('autoOut').innerHTML='';marks=[];resetMarks();$('film').hidden=true
+ if(!el.files.length)return
+ const v=$('vid');v.onerror=()=>{$('warning').textContent='Video unavailable. Try a browser-compatible MP4 or WebM.'}
+ v.onloadedmetadata=()=>{$('film').hidden=false;$('clock').textContent='0.00 s'}
+ v.ontimeupdate=()=>{$('clock').textContent=fmt(v.currentTime)+' s'}
+ clip=URL.createObjectURL(el.files[0]);v.src=clip
+}
+function nudge(d){let v=$('vid');v.pause();v.currentTime=Math.max(0,v.currentTime+d)}
+function resetMarks(){
+ $('warning').textContent='';$('points').replaceChildren()
+ $('mark').disabled=marks.length===3;$('commit').disabled=marks.length!==3
+ $('mark').textContent=['Mark bottom','Mark top','Mark return','Cycle marked'][marks.length]
+}
+function undoMark(){marks.pop();resetMarks()}
+function stamp(){
+ let v=$('vid');v.pause()
+ if(v.seeking||v.readyState<2||v.currentTime<=marks.at(-1)?.t){$('warning').textContent='Advance to the next position and wait for the frame.';return}
+ let m={t:v.currentTime};marks.push(m);resetMarks()
+ let c=document.createElement('canvas'),hint=document.createElement('p')
+ c.width=v.videoWidth;c.height=v.videoHeight
+ let ctx=c.getContext('2d');ctx.drawImage(v,0,0)
+ hint.textContent='Optional angle · tap shoulder, elbow, then dumbbell centre on this still.'
+ $('points').append(hint,c)
+ let pts=[]
+ c.onclick=e=>{
+  if(pts.length===3)return
+  let box=c.getBoundingClientRect(),x=(e.clientX-box.left)*c.width/box.width,y=(e.clientY-box.top)*c.height/box.height
+  pts.push({x,y});ctx.fillStyle='#ff493a';ctx.beginPath();ctx.arc(x,y,c.width*.014,0,7);ctx.fill()
+  hint.textContent=pts.length===1?'Tap elbow':'Tap dumbbell centre'
+  if(pts.length===3){
+   let [a,b,d]=pts,dir=(u,v)=>Math.atan2(v.y-u.y,v.x-u.x)
+   if(Math.min(Math.hypot(a.x-b.x,a.y-b.y),Math.hypot(b.x-d.x,b.y-d.y))<5){hint.textContent='Points too close. Undo and mark again.';return}
+   m.angle=Math.round(Math.acos(Math.cos(dir(a,b)-dir(b,d)))*180/Math.PI)
+   m.lever=Math.round(100*Math.abs(Math.cos(dir(b,d))))
+   hint.textContent=m.angle+'° flexion · '+m.lever+'% of peak gravity torque (estimate)'
+  }
+ }
+}
+function commitRap(){
+ let item=curls(),[w,n]=item.sets[setNo],p=profiles(setNo)
+ if(!(w>0&&n>0)||p.length>=n){$('warning').textContent='Enter the set load and total RAPs first, or remove the last timed RAP.';return}
+ if(p.length&&marks[0].t<p.at(-1).marks[2].t-.001){$('warning').textContent='This overlaps a saved cycle. Mark the next RAP in the same clip.';return}
+ item.rap??={};item.rap[setNo]=[...p,{marks,flag:!!$('flag').checked}]
+ marks=[];$('flag').checked=false;resetMarks();save();drawTraces()
+}
+function drawTraces(){
+ const p=profiles(setNo)
+ $('traces').innerHTML='<h3>Playback · '+p.length+' timed</h3>'+p.map(({marks:[a,b,c],flag},i)=>
+ '<button class=wide onclick="replay('+i+')">'+(flag?'⚑ ':'')+'RAP '+(i+1)+' · ↑ '+fmt(b.t-a.t)+'s ↓ '+fmt(c.t-b.t)+'s<br>'+[a,b,c].map(m=>m.angle==null?'–':m.angle+'°').join(' → ')+'</button>').join('')+
+ (p.length?'<small>Reopen the same clip to seek to each RAP.</small><br><button onclick="profiles(setNo).pop();save();drawTraces()">Remove last RAP</button>':'')
+ $('receipt').innerHTML=receipt()
+}
+function replay(i){if(!clip){$('warning').textContent='Choose the original video first.';return}
+ let v=$('vid');v.pause();v.currentTime=profiles(setNo)[i].marks[0].t;v.scrollIntoView({block:'center'})}
+function rapCSV(){
+ let rows=[['session','date','set','load','unit','rap','flag','phase','video_seconds','flexion_deg','gravity_torque_pct','method','marker_x','marker_y']]
+ db.sessions.forEach((s,k)=>curls(s).sets.forEach(([w],j)=>profiles(j,s).forEach((r,i)=>r.marks.forEach((m,h)=>rows.push([k+1,s.date,j+1,w,curls(s).unit,i+1,+r.flag,['start','top','return'][h],m.t,m.angle,m.lever,m.method||'manual',m.x,m.y])))))
+ if(rows.length===1){$('status').textContent='Save a timed RAP before exporting profiles.';return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='RAP-Sheet.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+</script><script>const cuts=[
+['Leg press','Set the seat with your coach. Keep your back and hips against the pad and plant both feet on the platform.','Bend your knees until just before your hips would roll up. Press through your feet, keeping knees in line with toes. Ease into the top.','Log the machine load for each set. Start easy and increase only while the reps stay smooth. Note the seat setting.','The first shot is always wide. We need the whole leg press in frame before we find out which lever moves the seat.','The machine has seventeen adjustments. Today we discover which one makes the seat move.'],
+['Incline dumbbell press','Use a gentle incline. Plant your feet, settle your shoulder blades against the bench and start with the weights near your upper chest.','Keep your wrists above your elbows. Press up, then lower slowly through a comfortable range.','Enter the weight of ONE dumbbell. Two 25s go down as 25.','This is where we start filling out that seven-dollar polo. Wardrobe has high hopes.','Two dumbbells. One number. The accounting department has been very clear about this.'],
+['Push-ups','Hands just outside shoulder width. Brace your middle so shoulders, hips and ankles move together.','Lower your chest, then push the floor away. If your hips sag, use a sturdy raised surface for your hands.','Enter clean reps. If you elevated your hands, note the height so you can repeat it.','That first push-up after the press is the plot twist.','The floor has declined to move. You will have to.'],
+['Lat pulldown','Adjust the thigh pad. Take a comfortable grip and sit tall with a slight backward lean.','Draw your elbows down toward your sides. Bring the bar toward your upper chest, then let it rise slowly. Keep your torso steady.','Record the stack setting and reps. Note which handle you used.','Picture your elbows heading for your back pockets. The camera stays still. So does your torso.','The bar travels. The athlete remains seated. We have eliminated the rowing boat.'],
+['Inverted rows','Have your coach secure and test the bar. Hang beneath it, feet planted, body braced. A higher bar makes this easier.','Pull your chest toward the bar. Lower under control, keeping your hips in line with your shoulders.','Enter reps and the rack hole or bar height. Note bent or straight knees.','It’s a push-up, except the cinematographer is lying on the floor.','Bar height changes the experiment. Record it or we are comparing two different movies.'],
+['Seated dumbbell press','Sit against a nearly upright bench with feet planted. Hold the weights near shoulder height, elbows slightly forward.','Press overhead as far as comfortable without arching your back. Lower slowly to shoulder level.','Enter weight per hand and reps. Note the bench setting.','The chest scene already hired your shoulders as extras. Now they get top billing.','Backrest provided. Please use it.'],
+['Lateral raises','Stand tall with light dumbbells at your sides. Keep a soft bend in your elbows and your arms slightly forward.','Lift out to the sides to about shoulder height or lower. Ease back down without shrugging or swinging.','Enter weight per hand and controlled reps. If you need momentum, try lighter bells.','This is the scene where five pounds develops a personality.','If the knees are launching the weights, the legs have infiltrated shoulder day.'],
+['Incline dumbbell curls','Lean against the angled bench. Let your arms hang comfortably, palms forward.','Bend your elbows to curl the bells, keeping your upper arms still. Lower slowly without forcing the stretch.','Log each dumbbell’s weight and the number of reps per arm.','The sleeves are getting nervous. Keep your elbows quiet.','We have isolated the biceps. Please do not invite the entire torso.'],
+['Rope pushdowns','Face the high pulley. Hold the rope with your elbows near your ribs. Start with your forearms bent.','Straighten your elbows and let the rope ends separate slightly. Control the return while keeping your upper arms still.','Log the stack weight and reps. Note the machine if you switch stations.','The triceps have been doing supporting work all picture. Give them their close-up.','The weight stack should make less noise than the soundtrack.'],
+['Hanging knee raises','Use a secure bar and comfortable grip. If grip is tired, ask about a supported captain’s chair.','Bring your knees toward your torso with a small pelvic curl. Lower slowly and let any swinging settle before repeating.','Enter clean reps and note whether you used support.','The gripping finale. Unfortunately, quite literally.','Pendulum motion detected. Wait for the specimen to settle.'],
+['Forearm plank','Put elbows under shoulders. Brace your abdomen, squeeze your glutes and keep your neck relaxed.','Breathe steadily. Keep shoulders, hips and ankles aligned. End the hold when you lose that position.','Enter actual seconds. The 90-second button is for rest between rounds.','Thirty seconds. Somehow the longest unbroken take in the entire film.','Clock verified. Time has not actually slowed down.'],
+['Leg raises','Confirm the variation and pairing with your coach. For lying raises, lie on your back with knees slightly bent.','Raise your legs under control. Lower only as far as you can keep your lower back stable. Bend your knees more if needed.','Log reps and note the variation. The text leaves the last superset partner unspecified.','We’re missing half a page of the script. Ask the director what goes with these.','The final pairing is classified. Consult the pharmacist.']
+]
+let enabled=true
+try{enabled=localStorage.getItem('lk.cues')!=='off'}catch{}
+function direction(i){ if(now().items.some((x,j)=>x.sets.length!==ex[j][1]||target(j)!==ex[j][2]))return 'Follow the custom targets and sequence in Ringside.';
+ const g=groups[db.b],second=g.indexOf(i)===1
+ if(i===0)return 'After each set, rest as needed. After set three, open Chest.'
+ if(i>=9)return ['Two sets of 10. Check the core sequence with your coach.','Two holds of 30 seconds. Enter each hold separately.','Three sets of 15 as written. Confirm the pairing, then review your log.'][i-9]
+ return second?'Rest after the pair, then return to '+ex[g[0]][0]+'. After round three, open '+blocks[db.b+1]+'.':'Next up, '+ex[g[1]][0]+'. Log the same round number on both cards.'
+}
+function cue(i){
+ const c=cuts[i]
+ const audio=typeof window!=='undefined' && window.speechSynthesis && window.SpeechSynthesisUtterance ? '<button class=voice onclick="listen('+i+',this)">▶ Listen</button>' : ''
+ return '<details class=cut open><summary>▶ &nbsp; TAKE '+String(i+1).padStart(2,'0')+' &nbsp; / &nbsp; Director’s notes</summary><div class=lines>'+audio+'<p class=aside><span class=rockline>'+c[4]+'</span><span class=dragline>'+c[5]+'</span></p>'+['Set up','Move','Log','Next'].map((name,n)=>'<div><b>'+name+'</b><span>'+(n===3?direction(i):c[n+1])+'</span></div>').join('')+'</div></details>'
+}
+function switchNotes(toggle){
+ if(toggle){stopTrack();enabled=!enabled}
+ const btn=$('director')
+ btn.setAttribute('aria-pressed',String(enabled))
+ btn.textContent='Director’s Cut  /  '+(enabled?'ON':'OFF')
+ document.body.classList.toggle('quiet',!enabled)
+ try{localStorage.setItem('lk.cues',enabled?'on':'off')}catch{}
+}
+let speaking=null
+function stopTrack(){
+ if(speaking){let old=speaking;speaking=null;old.textContent='▶ Listen';window.speechSynthesis.cancel()}
+}
+function listen(i,btn){
+ const active=speaking===btn
+ stopTrack()
+ if(active)return
+ const c=cuts[i],rock=document.body.classList.contains('rocky')
+ const text=[c[0]+'.',c[rock?4:5],c[1],c[2],c[3],direction(i)].join(' ')
+ const msg=new SpeechSynthesisUtterance(text)
+ msg.lang='en-US';msg.rate=rock?1:.94
+ msg.onend=()=>{if(speaking===btn){speaking=null;btn.textContent='▶ Listen'}}
+ msg.onerror=()=>{if(speaking===btn){speaking=null;btn.textContent='No audio · Retry'}}
+ speaking=btn;btn.textContent='■ Stop';window.speechSynthesis.speak(msg)
+}
+if(typeof window!=='undefined'){window.addEventListener('hashchange',stopTrack);window.addEventListener('pagehide',stopTrack)}
+</script><script>
+const $=id=>document.getElementById(id),modal=$('modal'),key='lk.drago.lab.v2'
+const blocks=['Warm-up','Chest','Back','Shoulders','Arms','Core']
+const ex=[
+ ['Leg press',3,'12–15','Machine load'],
+ ['Incline DB press',3,'8–10','Per dumbbell'],
+ ['Push-ups',3,'10–12','Bodyweight'],
+ ['Lat pulldown',3,'8–10','Stack load'],
+ ['Inverted rows',3,'10–12','Bodyweight','Bar height / foot position'],
+ ['Seated DB press',3,'8–10','Per dumbbell'],
+ ['Lateral raises',3,'12–15','Per dumbbell'],
+ ['Incline DB curls',3,'10–12','Per dumbbell'],
+ ['Rope pushdowns',3,'12–15','Stack load'],
+ ['Hanging knee raises',2,'10','Bodyweight'],
+ ['Plank',2,'30 s','Bodyweight'],
+ ['Leg raises',3,'15','Bodyweight']]
+const groups=[[0],[1,2],[3,4],[5,6],[7,8],[9,10,11]]
+const escapeText=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+function today(){let d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function fresh(date=today(),prev){return {date,notes:blocks.map(()=>''),items:ex.map((e,i)=>({unit:prev?.items[i].unit||'lb',setup:'',sets:Array.from({length:e[1]},()=>['',''])}))}}
+let db={sessions:[fresh()],idx:0,b:0},end=0
+try{db=JSON.parse(localStorage.getItem(key)||localStorage.getItem("lk.qualifying.v1"))||db}catch{}
+const now=()=>db.sessions[db.idx],prior=()=>db.sessions[db.idx-1],bw=i=>ex[i][3]==='Bodyweight',ok=(i,s)=>Number(s[1])>0&&(bw(i)||Number(s[0])>0)
+function total(a,g=ex.map((_,i)=>i)){return g.reduce((n,i)=>n+a.items[i].sets.filter(s=>ok(i,s)).length,0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));$('saved').textContent='Saved locally ✓'}catch{$('saved').textContent='Unsaved · export CSV';$('saved').style.color='orange'}}
+modal.addEventListener('close',()=>{clearClip();$('panel').replaceChildren()})
+const capacity=(s=now(),g=ex.map((_,i)=>i))=>g.reduce((a,i)=>a+s.items[i].sets.length,0)
+const active=b=>capacity(now(),groups[b])>0
+const target=(i,s=now())=>s.items[i].goal||ex[i][2]
+const allRounds=()=>blocks.filter((_,b)=>active(b)).length
+const meta=(i,j,s=now())=>s.items[i].observations?.[j]||{}
+function audit(kind,i,j,data={}){
+ ;(now().events??=[]).push({at:Date.now(),kind,i,j,...data})
+}
+function measure(i,j,value){
+ let a=now().items[i];a.observations??={}
+ if(value)a.observations[j]=value
+ else delete a.observations[j]
+}
+function arm(i,j){
+ if(now().live){audit('cancel',now().live.i,now().live.j);delete now().live}
+ else{
+  const t=Date.now()
+  now().live={i,j,t};audit('start',i,j)
+  end=0;resting=false
+ }
+ save();tick()
+}
+function liveClock(){
+ let a=now().live,btn=$('arm')
+ if(btn)btn.textContent=a?'■ Cancel · '+ex[a.i][0]+' · '+Math.floor((Date.now()-a.t)/1000)+'s':'▶ Start set clock'
+}
+function timeline(s=now()){
+ return s.items.flatMap((item,i)=>item.sets.flatMap((v,j)=>ok(i,v)&&meta(i,j,s).at?[{i,j,v,...meta(i,j,s)}]:[])).sort((a,b)=>a.at-b.at)
+}
+function recordPlay(i,j){
+ let start=now().live,at=Date.now(),last=timeline().at(-1)
+ let m={at,rir:$('effort')?.value||'',form:$('quality')?.value||'',source:'ring'}
+ if(start&&start.i===i&&start.j===j){
+  m.start=start.t;m.duration=(at-start.t)/1000
+  if(last&&start.t>=last.at){m.gap=(start.t-last.at)/1000;m.before=[last.i,last.j]}
+  delete now().live
+ }
+ lastPlay.previous=meta(i,j)
+ measure(i,j,m);audit('log',i,j,{...m,pair:[...lastPlay.value],unit:now().items[i].unit})
+}
+function editPlay(i,j){
+ const v=now().items[i].sets[j]
+ audit('edit',i,j,{pair:[...v]})
+ if(now().live?.i===i&&now().live.j===j)delete now().live
+ measure(i,j,ok(i,v)?{at:Date.now(),source:'manual'}:null)
+}
+function chips(id,values){
+ return '<div class="chips" id="'+id+'">'+values.map(v=>'<button aria-pressed="false" onclick="pick(this)">'+v+'</button>').join('')+'</div>'
+}
+function pick(btn){
+ let p=btn.parentElement
+ p.value=p.value===btn.textContent?'':btn.textContent
+ for(let b of p.children)b.setAttribute('aria-pressed',String(b.textContent===p.value))
+}
+function controls(i,j){
+ return '<button id=arm class=strike onclick="arm('+i+','+j+')">▶ Start set clock</button><div class=labnote>Optional · Log ends the clock. Gaps include transitions.</div><div class=feedback><div><small>Reps left</small>'+chips('effort',['0','1','2','3+'])+'</div><div><small>Form</small>'+chips('quality',['Clean','Review'])+'</div></div>'
+}
+function badge(i,j){
+ let m=meta(i,j)
+ return [m.duration!=null?Math.round(m.duration)+'s':'',m.rir?'RIR '+m.rir:'',m.form].filter(Boolean).join(' · ')
+}
+function clockReport(){
+ let a=timeline().filter(m=>m.source==='ring'),timed=a.filter(m=>m.duration!=null)
+ const span=a.length>1||timed.length?Math.round((a.at(-1).at-(a[0].start||a[0].at))/1000):null
+ return '<div class=labnote>'+timed.length+' timed sets · '+Math.round(timed.reduce((n,m)=>n+m.duration,0))+'s on clock · '+(span==null?'—':Math.floor(span/60)+'m '+span%60+'s')+' recorded span</div>'
+}
+function brief(i,s=now()){
+ const item=s.items[i],rows=item.sets
+ if(!rows.length||!rows.every(v=>ok(i,v)))return null
+ let n=rows.reduce((a,v)=>a+Number(v[1]),0),mm=rows.map((_,j)=>meta(i,j,s))
+ return {n,rows,signature:JSON.stringify([item.unit,item.setup,rows.map(v=>+v[0])]),mm,s}
+}
+function historyFor(i,until=db.idx){
+ return db.sessions.slice(0,until+1).map((s,k)=>({...brief(i,s),k})).filter(x=>x.rows)
+}
+function comparable(i){
+ let data=historyFor(i),latest=data.at(-1)
+ return data.filter(d=>d.signature===latest.signature)
+}
+function reviewFlag(i,j,s=now()){return meta(i,j,s).form==='Review'||(i===7&&profiles(j,s).some(m=>m.flag))}
+function flags(){
+ return now().items.flatMap((item,i)=>item.sets.flatMap((v,j)=>{
+  if(!ok(i,v))return []
+  let m=meta(i,j),reason=[]
+  if(reviewFlag(i,j))reason.push('form flagged')
+  if(j&&ok(i,item.sets[0])&&+v[0]===+item.sets[0][0]&&+v[1]<=.75*item.sets[0][1])reason.push('count down ≥25% vs set 1 at same load')
+  if(m.gap>600||m.duration>300)reason.push('check clock')
+  return reason.length?['<button class="wide" onclick="modal.close();jump('+groups.findIndex(g=>g.includes(i))+');switchView(false)">'+ex[i][0]+' · '+(j+1)+' ↗<br><small>'+reason.join(' · ')+'</small></button>']:[]
+ }))
+}
+function recommendation(i){
+ let entries=historyFor(i,db.idx-1),d=entries.at(-1)
+ if(!d||d.rows.length!==now().items[i].sets.length||d.s.items[i].unit!==now().items[i].unit||d.s.items[i].setup!==now().items[i].setup)return ''
+ let min=parseInt(target(i)),max=parseInt(target(i).split('–').at(-1))
+ let flagged=d.mm.some((m,j)=>reviewFlag(i,j,d.s)||m.rir==='0')
+ let good=d.rows.every((v,j)=>+v[1]>=min&&d.mm[j].form==='Clean'&&parseInt(d.mm[j].rir)>=2)
+ let goal=Math.min(max,Math.min(...d.rows.map(v=>+v[1]))+1)
+ if(flagged)return 'Review last session’s form or effort before changing the target.'
+ if(!good||i===10||goal<=Math.min(...d.rows.map(v=>+v[1])))return ''
+ return 'Last complete log · clean with ≥2 left. Optional target at the same loads: '+goal+' on your lowest set. Keep other sets steady.'
+}
+function spark(values){
+ if(!values.length)return ''
+ let max=Math.max(...values),min=Math.min(...values),pts=values.map((v,j)=>[values.length===1?160:16+j*288/(values.length-1),76-(v-min)*50/(max-min||1)])
+ return '<svg viewBox="0 0 320 98" width="100%" aria-label="Trend in entry order"><path d="M10 26H310 M10 51H310 M10 76H310" stroke="currentColor" opacity=".16"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--orange)" stroke-width="3"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--orange)"/><text x="'+x+'" y="'+(y-9)+'" text-anchor="middle" fill="currentColor" font-size="11">'+values[i]+'</text>').join('')+'</svg>'
+}
+function lab(i=7){
+ const a=comparable(i),d=a.at(-1),recent=a.slice(-8),values=recent.map(x=>x.n),best=Math.max(...a.map(x=>x.n)),f=flags()
+ let label=i===10?'seconds':i===7?'RAPs per arm':'reps'
+ show('Performance lab',`<div class="lab">
+ <div class=slab>Session ${db.idx+1} · ${total(now())} / ${capacity()} sets</div>${clockReport()}
+ <div class=row><button onclick="builder()">Build plan</button><button onclick="trials()">Rest trial ↗</button></div>
+ <select aria-label="Trend exercise" onchange="lab(+this.value)">${ex.map((e,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+e[0]+'</option>').join('')}</select>
+ ${d?`<p class=labnote>Through session #${db.idx+1} · latest complete exercise #${d.k+1}. Matching setup, set count and loads · ${bw(i)?'BW':d.rows.map(v=>v[0]).join(' / ')+' '+d.s.items[i].unit}. Entry order.</p>
+ <div class=result><div class=row><div><b>${d.n}</b>Latest</div><div><b>${best}</b>${a.length>1?'Best':'Baseline'}</div><div><b>${a.length}</b>Logs</div></div>${spark(values)}${label} · last ${recent.length}</div>
+ ${a.length>1&&d.n>Math.max(...a.slice(0,-1).map(x=>x.n))?'<p>★ New total record at these loads</p>':''}
+ ${recent.reverse().map(x=>'<div class=rr><span>#'+(x.k+1)+' · '+x.s.date+'</span><b>'+x.rows.map(v=>v[1]).join(' / ')+'</b></div>').join('')}`:'<p>Complete every set of this exercise to establish a baseline.</p>'}
+ <p class=labnote>Counts alone cannot establish adaptation. Effort, range and rest may differ.</p>
+ <h3>Review queue · ${f.length}</h3>${f.join('')||'<p>No review flags in this session.</p>'}
+ <details><summary>Set ledger · current session</summary>${timeline().map(m=>'<p>'+ex[m.i][0]+' #'+(m.j+1)+' · '+new Date(m.at).toLocaleTimeString()+'<br><small>'+[badge(m.i,m.j),m.gap!=null?'Gap '+Math.round(m.gap)+'s':'',m.source==='manual'?'Log edit':''].filter(Boolean).join(' · ')+'</small></p>').join('')}</details>
+ <button class=wide onclick="archive()">Export full ledger · JSON ↓</button>
+ </div>`)
+}
+function archive(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='Drago-ledger-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function builder(){
+ show('Build a session',`<div class=lab><p>Choose from the training deck. Zero skips a movement. Targets accept a count or range. Planks use seconds.</p>
+ <div class=row><button onclick="preset(false)">Original 34</button><button onclick="preset(true)">Curls only</button></div>
+ <div class="builder slab"><span>Exercise</span><span>Sets</span><span>Target</span></div>
+ ${ex.map((e,i)=>'<div class=builder><label for="sets'+i+'">'+e[0]+'</label><input id="sets'+i+'" type=number min=0 max=6 value="'+now().items[i].sets.length+'"><input id="goal'+i+'" aria-label="'+e[0]+' target" value="'+target(i).replace(' s','')+'"></div>').join('')}
+ <div class=row>Rest timer (seconds)<input id=delay type=number min=15 max=600 value="${now().delay||90}"></div>
+ <p id=planError role=status></p><button class="hot wide" onclick="applyPlan()">Start plan today ↗</button>
+ <small>Starts a fresh session and repeats this plan next time. Existing logs stay intact.</small></div>`)
+}
+function preset(solo){
+ ex.forEach((e,i)=>{$('sets'+i).value=solo&&i!==7?0:e[1];$('goal'+i).value=e[2].replace(' s','')})
+}
+function applyPlan(){
+ let s=fresh(today(),now()),err=$('planError')
+ s.delay=+$('delay').value
+ if(!Number.isInteger(s.delay)||s.delay<15||s.delay>600){err.textContent='Use 15–600 whole seconds.';return}
+ for(let [i,item] of s.items.entries()){
+  let n=Number($('sets'+i).value),g=$('goal'+i).value.trim().replace('-','–')
+  if(!Number.isInteger(n)||n<0||n>6||!/^\d{1,3}(–\d{1,3})?$/.test(g)||!parseInt(g)||parseInt(g)>+g.split('–').at(-1)){err.textContent='Check '+ex[i][0]+' · 0–6 sets, target like 10 or 8–12.';return}
+  item.sets=Array.from({length:n},()=>['','']);item.goal=g+(i===10?' s':'')
+ }
+ if(!capacity(s)){err.textContent='Choose at least one set.';return}
+ s.dated=true
+ if(!db.idx&&db.sessions.length===1&&!used(now()))db.sessions[0]=s
+ else db.sessions.push(s)
+ selectSession(db.sessions.length-1)
+}
+function used(s){return s.events?.length||s.live||s.trial||s.notes.some(Boolean)||s.items.some(x=>x.setup||x.sets.some(v=>v.some(Boolean)))}
+function newLike(prev,date=today()){
+ const s=fresh(date,prev);s.delay=prev.delay||90
+ s.items.forEach((item,i)=>{item.goal=target(i,prev);item.sets=prev.items[i].sets.map(()=>['',''])})
+ return s
+}
+function trialResult(s){
+ let d=brief(7,s)
+ if(!d||!s.trial||s.items[7].unit!==s.trial.unit)return null
+ let valid=d.mm.every((m,j)=>m.duration>0&&m.duration<300&&m.form==='Clean'&&m.rir&&(!j||(m.before?.[0]===7&&m.before[1]===j-1&&Math.abs(m.gap-s.delay)<=10&&m.start===d.mm[j-1].at+m.gap*1000)))&&d.rows.every((v,j)=>+v[0]===+s.trial.w&&!reviewFlag(7,j,s))
+ return valid?+d.rows[2][1]:null
+}
+function trials(){
+ let rounds=db.sessions.filter(s=>s.trial),open=db.trial,series=rounds.filter(s=>s.trial.id===open?.id)
+ let valid=series.filter(s=>trialResult(s)!=null).slice(0,6),arms=[90,120].map(t=>valid.filter(s=>s.delay===t).map(trialResult))
+ let avg=a=>a.reduce((x,y)=>x+y,0)/a.length,mean=a=>a.length?avg(a).toFixed(1):'—'
+ show('Rest trial · curls',`<div class=lab><p>Does a longer break change your third set? Six qualifying curl sessions, alternating 90 and 120 seconds. Keep setup, load and effort consistent.</p>
+ <p class=labnote>Use Start before each set and log immediately after. Record form and RIR. Both gaps must land within 10s of the assigned rest. Flagged or incomplete sets stay out of the averages. Stop or take longer whenever needed.</p>
+ ${open?`<h3>${open.w} ${open.unit} per arm · ${valid.length}/6</h3>${arms.map((a,k)=>'<div class=rr>'+[90,120][k]+'s · '+a.length+' logs <b>Mean '+mean(a)+'</b></div>').join('')}
+ <p>${valid.length>=6?'Observed difference (120 minus 90) · '+(avg(arms[1])-avg(arms[0])).toFixed(1)+' RAPs. Small, unblinded sample.':'Next qualifying interval · '+(valid.length%2?120:90)+'s'}</p>
+ ${series.map(s=>'<button class=wide onclick="selectSession('+db.sessions.indexOf(s)+')">'+s.date+' · '+s.delay+'s · '+(trialResult(s)??'Incomplete or excluded')+'</button>').join('')}
+ ${valid.length<6?'<button class="hot wide" onclick="trialDay()">Start fresh trial session</button>':''}
+ <label>Finding or decision<textarea oninput="db.trial.finding=this.value;save()">${escapeText(open.finding)}</textarea></label>
+ <button class=wide onclick="finishTrial()">Archive trial</button>`:`<label>Fixed load per dumbbell <input id=trialW type=number min=0 step=any></label><select id=trialUnit><option>lb</option><option>kg</option></select><button class="wide hot" onclick="trialDay()">Start trial ↗</button><div id=trialError></div>`}
+ ${(db.pastTrials||[]).map(t=>'<p>Archived · '+t.w+' '+t.unit+' · '+escapeText(t.finding||'No finding recorded')+'<br>'+escapeText(t.summary)+'</p>').join('')}</div>`)
+}
+function finishTrial(){db.trial.summary=db.sessions.filter(s=>s.trial?.id===db.trial.id&&trialResult(s)!=null).slice(0,6).map(s=>s.delay+'s × '+trialResult(s)).join(', ');(db.pastTrials??=[]).push(db.trial);delete db.trial;save();trials()}
+function trialDay(){
+ if(!db.trial){
+  let w=+$('trialW').value
+  if(!Number.isFinite(w)||w<=0){$('trialError').textContent='Enter a positive load.';return}
+  db.trial={id:Date.now(),w,unit:$('trialUnit').value}
+ }
+ let s=fresh(),t=db.trial
+ s.trial={...t};s.dated=true;s.delay=db.sessions.filter(x=>x.trial?.id===t.id&&trialResult(x)!=null).length%2?120:90
+ s.items.forEach((x,i)=>{if(i!==7)x.sets=[];else{x.unit=t.unit;x.sets.forEach(v=>v[0]=String(t.w))}})
+ db.sessions.push(s);selectSession(db.sessions.length-1)
+}
+
+let guided=true,audioBus,bells=false,lastPlay=null,notice='',resting=false
+function queueFor(b){
+ const group=groups[b],list=group.flatMap(i=>ex[i]&&now().items[i].sets.map((s,j)=>({i,j,s})))
+ if(b>0&&b<5)list.sort((a,b)=>a.j-b.j)
+ return list.filter(({i,s})=>!ok(i,s))
+}
+function bell(count=1){
+ if(!bells||!audioBus)return
+ for(let k=0;k<count;k++)for(let f of [740,1115,1760]){
+ let t=audioBus.currentTime+k*.28,o=audioBus.createOscillator(),g=audioBus.createGain()
+ o.frequency.value=f;g.gain.setValueAtTime(.052,t);g.gain.exponentialRampToValueAtTime(.0001,t+.85)
+ o.connect(g);g.connect(audioBus.destination);o.start(t);o.stop(t+.9)
+ }
+}
+function toggleBell(){
+ try{audioBus??=new (window.AudioContext||window.webkitAudioContext)();audioBus.resume();bells=!bells;bell()}
+ catch{bells=false;$('sound').textContent='Audio unavailable';return}
+ $('sound').textContent=bells?'Bell on':'Bell off';$('sound').setAttribute('aria-pressed',bells)
+}
+function switchView(mode){
+ guided=mode;document.body.classList.toggle('ringside',guided)
+ $('fight').classList.toggle('selected',guided);$('book').classList.toggle('selected',!guided)
+ if(guided){paint();liveClock()}
+}
+function nextBlock(){
+ for(let n=1;n<=6;n++){let b=(db.b+n)%6;if(queueFor(b).length)return b}
+ return -1
+}
+function adjust(id,step){
+ let el=$(id);el.value=Math.max(+el.min,Math.round(((+el.value||0)+step)*100)/100)
+}
+function stepper(id,label,value,step){
+ return `<div class="step"><label for="${id}">${label}</label><div><button aria-label="Decrease ${label}" onclick="adjust('${id}',-${step})">−</button><input id="${id}" type="number" min="${id==='qty'?1:0}" step="${id==='qty'?1:'any'}" inputmode="${id==='qty'?'numeric':'decimal'}" value="${value}" placeholder="–"><button aria-label="Increase ${label}" onclick="adjust('${id}',${step})">+</button></div></div>`
+}
+function paint(){
+ if(!guided)return
+ const b=db.b,list=queueFor(b),done=total(now(),groups[b]),max=done+list.length,n=total(now()),next=nextBlock()
+ let head=`<div class="row slab"><span>ROUND 0${blocks.slice(0,b+1).filter((_,j)=>active(j)).length} / 0${allRounds()}</span><span>${done} OF ${max} SETS</span></div>
+ <div class="stubs">${Array.from({length:max},(_,j)=>'<i class="'+(j<done?'won':j===done?'live':'')+'"></i>').join('')}</div>`
+ let tail=`<div id="verdict" role="status">${notice}${lastPlay&&lastPlay.session===now()&&lastPlay.b===b?' <button onclick="takeBack()">Undo</button>':''}</div>`
+ if(!list.length){
+ $('arena').innerHTML=head+`<div class="victory"><em>★ ★ ★</em><h2>${n===capacity()?'The distance.':blocks[b]+' cleared.'}</h2><p>${['Engines warm. The lab is open.','Chest logged. The clipboard approves.','Back in business.','Shoulders accounted for.','Certified bink. Check your RAP Sheet.','Core work filed.'][b]}</p></div>`+tail+
+ `<button class="hot strike" onclick="${next<0?'review()':'jump('+next+')'}">${next<0?'Final scorecard':'Next · '+blocks[next]} ↗</button>`;return
+ }
+ const {i,j,s}=list[0],item=now().items[i],old=prior()?.items[i],ghost=old?.sets[j],same=ghost&&ok(i,ghost)&&(bw(i)||item.unit===old.unit)
+ const load=s[0]||item.sets.slice(0,j).reverse().find(v=>v[0])?.[0]||(same?ghost[0]:'')
+ const qty=s[1]||parseInt(target(i)),unit=i===10?'sec':i===7?'RAPs':'reps'
+ const after=list[1],paired=b>=1&&b<=4&&groups[b][0]===i&&after?.i===groups[b][1]&&after?.j===j
+ $('arena').innerHTML=head+`
+ <div class="fightname"><div><div class="slab">SET 0${j+1} / 0${now().items[i].sets.length}</div><h2>${ex[i][0]}</h2></div><div class="aim">TARGET<strong>${target(i)}</strong></div></div>
+ <div class="versus">${same?'Last session · '+(bw(i)?'':ghost[0]+' '+item.unit+' × ')+ghost[1]+' '+unit:'Set your baseline'}<button onclick="show('In your corner','<p>'+escapeText(cuts[${i}][1])+'</p><p>'+escapeText(cuts[${i}][2])+'</p><p>'+escapeText(cuts[${i}][3])+'</p>')">Form ↗</button></div>
+ ${now().trial?'<div class=labnote>Rest trial · '+now().delay+'s · '+now().trial.w+' '+now().trial.unit+' · time each set and log form + RIR.</div>':j===0&&recommendation(i)?'<div class=labnote>'+recommendation(i)+'</div>':''}
+ <div class="pad">${bw(i)?'':stepper('pounds',ex[i][3]+' · '+item.unit,load,item.unit==='lb'?2.5:1)}${stepper('qty',unit,qty,1)}</div>
+ <small>Adjust to what you did. Change units in Log.</small>
+ ${controls(i,j)}
+ <button class="hot strike" onclick="score(${i},${j})">Log set ${j+1} &nbsp; ✓</button>
+ <div class="onDeck">${paired&&after?'Then · '+ex[after.i][0]:after?'After rest · '+ex[after.i][0]:'Last set of the round'}</div>`+tail
+}
+function score(i,j){
+ const first=queueFor(db.b)[0];if(!first||first.i!==i||first.j!==j)return
+ let w=bw(i)?'':$('pounds').value,q=$('qty').value
+ if((!bw(i)&&!(Number.isFinite(+w)&&+w>0))||!Number.isInteger(+q)||+q<1||i===7&&+q<profiles(j).length){$('verdict').textContent='Check load and count. Include any timed RAPs.';return}
+ if(now().live&&(now().live.i!==i||now().live.j!==j)){$('verdict').textContent='Cancel the running clock or return to its set.';return}
+ let item=now().items[i],n=total(now())+1
+ lastPlay={session:now(),b:db.b,i,j,old:item.sets[j],value:[w,q],check:[w,q].join("|")}
+ recordPlay(i,j);item.sets[j]=lastPlay.value
+ let finished=!queueFor(db.b).length
+ notice=(i===7?q+' RAPs banked. ':ex[i][0]+' ✓ ')+(n===1?'First bell.':n===Math.ceil(capacity()/2)?'Halfway.':n===capacity()?'All sets in the books.':finished?'Round won.':['On the board.','Clean paperwork, Hoss.','The lab takes notes.','Another one in the books.'][n%4])
+ bell(finished?2:1)
+ end=n<capacity()&&!(db.b>0&&db.b<5&&i===groups[db.b][0]&&queueFor(db.b)[0]?.i===groups[db.b][1]&&queueFor(db.b)[0]?.j===j)?Date.now()+(now().delay||90)*1000:0
+ resting=end>0;tick();save();render()
+ if(n===capacity())review()
+}
+function takeBack(){
+ const a=lastPlay;if(!a||a.session!==now())return
+ let rows=now().items[a.i].sets
+ if(rows[a.j]===a.value&&a.value.join('|')===a.check&&!(a.i===7&&profiles(a.j).length>+a.old[1]))rows[a.j]=a.old
+ else{notice='Set changed. Edit it in Log.';lastPlay=null;paint();return}
+ measure(a.i,a.j,a.previous);audit('undo',a.i,a.j);lastPlay=null;notice='Set undone.';end=0;resting=false;tick();save();render()
+}
+function cornerClock(){
+ let remain=Math.max(0,Math.ceil((end-Date.now())/1000))
+ if(resting&&!remain){resting=false;if(end)bell(2)}
+ $('restbar').hidden=!remain
+ if(remain){$('seconds').textContent=remain+'s';$('restfill').style.width=Math.min(100,remain/(now().delay||90)*100)+'%'}
+}
+function standings(){
+ let n=total(now()),rounds=blocks.filter((_,b)=>active(b)&&!queueFor(b).length).length
+ let r=curls().sets.reduce((a,s)=>a+(ok(7,s)?+s[1]:0),0)
+ let secs=now().items[10].sets.reduce((a,s)=>a+Number(s[1]),0)
+ return `<div class="result"><div class="slab">SESSION 0${db.idx+1} / ${now().date}</div><h2>${n===capacity()?'★ Certified bink ★':n>=Math.ceil(capacity()/2)?'Halfway bell reached':n?'On the board':'Ready to train'}</h2><div class="row"><div><b>${rounds}/${allRounds()}</b>Rounds</div><div><b>${r}</b>RAPs / arm</div><div><b>${secs}s</b>Plank</div></div></div>`
+}
+
+function progress(){
+ if($('receipt'))$('receipt').innerHTML=receipt()
+ let n=total(now()),b=db.b
+ $('count').innerHTML=n+'<span> / '+capacity()+' sets</span>'
+ $('track').innerHTML=now().items.map((x,i)=>x.sets.map(s=>'<i class="'+(ok(i,s)?'filled':'')+'"></i>').join('')).join('')
+ groups.forEach((g,j)=>$('tab'+j)?.classList.toggle('past',total(now(),g)===g.reduce((a,i)=>a+now().items[i].sets.length,0)))
+ groups[b].forEach(i=>now().items[i].sets.forEach((s,j)=>$('r'+i+'_'+j).classList.toggle('recorded',ok(i,s))))
+ $('status').textContent=groups[b].some(i=>!bw(i)&&now().items[i].sets.some(s=>!!s[0]!==!!s[1]))?'Partial sets saved. Enter both weight and reps to count them.':''
+}
+function row(i,j){
+ let v=now().items[i].sets[j],last=prior()?.items[i],s=last?.sets[j],seconds=i===10
+ let target=s&&ok(i,s)?(bw(i)?s[1]+(seconds?' s':' reps'):s[0]+last.unit+' × '+s[1]):'—'
+ let input=k=>`<input type=number min=0 step="${k?1:'any'}" inputmode="${k?'numeric':'decimal'}" placeholder="–" aria-label="${ex[i][0]} set ${j+1} ${k?(seconds?'seconds':'reps'):'weight'}" value="${v[k]}" oninput="record(this,${i},${j},${k})">`
+ return `<div class=sets id="r${i}_${j}"><b>${j+1}</b>${bw(i)?'<small>BW</small>':input(0)}${input(1)}<span>${target}</span></div>`
+}
+function record(el,i,j,k){lastPlay=null;notice="";
+ if(i===7&&k&&profiles(j).length&&(!el.validity.valid||+el.value<profiles(j).length)){el.value=now().items[i].sets[j][k];$('status').textContent='Remove extra timed RAPs first.';return}
+ let n=el.valueAsNumber;if(!el.validity.valid||n<0||k&&n%1)el.value='';now().items[i].sets[j][k]=el.value;editPlay(i,j);save();progress()}
+function card(i){
+ let [name,num,range,desc,setup]=ex[i],item=now().items[i],prev=prior()?.items[i];num=item.sets.length;range=target(i)
+ return `<section><div class=row><h2>${name}</h2><span class=target>${num} × ${range}</span></div>
+ <div class=sub><small>${desc}</small>${bw(i)?'':`<button onclick="repeatLoad(${i})">Fill weight ↓</button><select aria-label="${name} unit" onchange="now().items[${i}].unit=this.value;audit('unit',${i},null,{unit:this.value});save();progress()"><option ${item.unit==='lb'?'selected':''}>lb</option><option ${item.unit==='kg'?'selected':''}>kg</option></select>`}</div>
+ ${setup?`<label class=hint>${setup}<input type=text placeholder="e.g. rack hole 8" value="${escapeText(item.setup)}" oninput="now().items[${i}].setup=this.value;save()"></label><p class=hint>Last setup · ${escapeText(prev?.setup||'—')}</p>`:''}
+ ${cue(i)}<div class=sets><label>#</label><label>Load</label><label>${i===10?'Sec':i===7?'RAPs':'Reps'}</label><label>Last time</label></div>${item.sets.map((_,j)=>row(i,j)).join('')}${i===7?rapCard():''}</section>`
+}
+function repeatLoad(i){lastPlay=null;notice="";let rows=now().items[i].sets,load=rows.find(s=>s[0]!=='')?.[0];if(load===undefined){$('r'+i+'_0').querySelector('input').focus();$('status').textContent='Enter one weight first. Fill weight copies it to empty sets only.';return}rows.forEach(s=>{if(!s[0]){s[0]=load;audit('fill',i,rows.indexOf(s),{pair:[...s]})}});save();render()}
+function render(){stopTrack();document.body.classList.toggle('arms',db.b===4&&curls().sets.length>0);paint();liveClock();
+ let b=db.b
+ $('date').textContent='SESSION '+String(db.idx+1).padStart(2,'0')+'  /  '+now().date
+ $('title').innerHTML='<em>0'+(b+1)+'</em> '+blocks[b]
+ $('tabs').innerHTML=blocks.map((l,j)=>!active(j)?"":'<button id=tab'+j+' class="'+(j===b?'selected':'')+'" onclick="jump('+j+')">'+['Warm-up','Chest','Back','Delts','Arms','Core'][j]+'</button>').join('')
+ $('info').textContent=b>0&&b<5?'Alternate available sets in order. Rest after a pair or solo set.':'Follow the displayed set targets. Rest as needed.'
+ $('cards').innerHTML=groups[b].filter(i=>now().items[i].sets.length).map(card).join('')
+ $('note').value=now().notes[b];$('back').disabled=b===blocks.findIndex((_,j)=>active(j));let following=blocks.find((_,j)=>j>b&&active(j));$('next').textContent=following?following+' →':'Review workout ↗';tick()
+ progress()
+}
+$('note').oninput=e=>{now().notes[db.b]=e.target.value;save()}
+function jump(b){notice='';db.b=b;save();render();scrollTo(0,0)}
+function move(k){let b=db.b+k;while(b>=0&&b<6&&!active(b))b+=k;if(b===6)review();else if(b>=0)jump(b)}
+function tick(){liveClock();cornerClock();let n=Math.ceil((end-Date.now())/1000);$('timer').textContent=n>0?'■ '+n+'s':end?'Ready ✓':'Rest '+(now().delay||90)+'s'}
+function rest(){end=end>Date.now()?0:Date.now()+(now().delay||90)*1000;resting=end>0;tick()}
+setInterval(tick,500)
+function show(h,html){$('heading').textContent=h;$('panel').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function review(){show((document.body.classList.contains('rocky')?'Scorecard / ':'Lab report / ')+(db.idx+1)+' · '+total(now())+'/'+capacity(),standings()+clockReport()+'<button class=wide onclick=lab()>Performance lab ↗</button>'+(curls().sets.length?receipt():'')+groups.map((g,b)=>!active(b)?"":'<button class=wide onclick="modal.close();jump('+b+')">'+blocks[b]+' · '+total(now(),g)+' of '+g.reduce((n,i)=>n+now().items[i].sets.length,0)+' sets</button>').join('')+'<p>Each entry saves as you go. Blank sets can stay blank.</p><button onclick="download()">Export sets CSV ↓</button> <button class=hot onclick="historyList()">Sessions →</button>')}
+function historyList(){show('Sessions','<p>Each new workout starts blank. Last time shows your previous session in entry order.</p>'+db.sessions.map((s,i)=>'<button class="wide '+(db.idx===i?'selected':'')+'" onclick="selectSession('+i+')">#'+(i+1)+' · '+s.date+' · '+total(s)+'/'+capacity(s)+' sets</button>').reverse().join('')+'<div class=row><input type=date aria-label="Session date" id=newdate value="'+today()+'"><button class=hot onclick="create()">New session +</button></div><button onclick="redate()">Change selected session date</button><p class=hint>Session dates use your device’s local time. This log stays on this browser. Export regularly for a backup.</p>')}
+function selectSession(i){lastPlay=null;notice="";resting=false;db.idx=i;end=0;tick();modal.close();jump(blocks.findIndex((_,b)=>active(b)))}
+function create(){let date=$('newdate').value;if(!date)return;let a=db.sessions,prev=a.findLast(s=>!s.trial)||fresh();if(!used(a.at(-1)))a.at(-1).date=date;else a.push(newLike(prev,date));a.at(-1).dated=true;selectSession(a.length-1)}
+function redate(){now().dated=true;if($('newdate').value)now().date=$('newdate').value;save();render();historyList()}
+function flatMeta(m){return [m.source||'',m.start?new Date(m.start).toISOString():'',m.at?new Date(m.at).toISOString():'',m.duration??'',m.gap??'',m.rir||'',m.form||'']}
+function download(){
+ let rows=[['Session','Date','Block','Exercise','Set','Target','Weight','Unit','Reps','Seconds','Setup','Block notes','Entry source','Started UTC','Logged UTC','Set seconds','Gap seconds','RIR','Form']]
+ db.sessions.forEach((s,k)=>groups.forEach((g,b)=>g.forEach(i=>s.items[i].sets.forEach(([load,reps],j)=>rows.push([k+1,s.date,blocks[b],ex[i][0],j+1,target(i,s),load,bw(i)?'BW':s.items[i].unit,i===10?'':reps,i===10?reps:'',s.items[i].setup,s.notes[b],...flatMeta(meta(i,j,s))])))))
+ let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=(document.body.classList.contains('rocky')?'Rocky-Log-':'Drago-Log-')+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+if(!used(now())&&!now().dated&&!total(now())&&!now().items.some(x=>x.sets.some(s=>s.some(Boolean)))&&!now().notes.some(Boolean)&&!now().items.some(x=>x.setup))now().date=today()
+if(!active(db.b))db.b=blocks.findIndex((_,j)=>active(j));render();save();switchNotes(false)
+</script><script>function corner(){
+ const rock=location.hash==='#rocky'
+ document.body.classList.toggle('rocky',rock)
+ document.title=rock?'Rocky · Southpaw Training Log':'DRAGO · Training Lab'
+ document.querySelector('meta[name="theme-color"]').content=rock?'#0d2034':'#111110'
+ $('brand').innerHTML=rock?'<em>★</em> ROCKY <i>/</i> PHILLY':'<em>★</em> DRAGO <i>/</i> LAB'
+ $('edition').textContent=rock?'ROCKY':'DRAGO'
+ document.querySelector('.eyebrow').textContent=rock?'SOUTH PHILLY  /  1976':'SPORT SCIENCE  /  1985'
+ document.querySelector('.slogan').innerHTML=rock?'GO THE<br><span>DISTANCE.</span>':'I MUST<br><span>BREAK YOU.</span>'
+ document.querySelector('.stamp').textContent=rock?'ROCKY BALBOA  ★  TRAINING LOG':'IVAN DRAGO  ★  TRAINING LOG'
+ $('rocky').setAttribute('aria-current',rock?'page':'false')
+ $('drago').setAttribute('aria-current',rock?'false':'page')
+}
+window.addEventListener('hashchange',corner)
+corner()
+</script></html>
+<!-- Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->

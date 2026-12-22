@@ -1,0 +1,90 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=theme-color content="#111110"><title>DRAGO · Training Lab</title>
+<style>
+@font-face{font-family:O;src:url(Oswald_700Bold.ttf);font-display:swap}*{box-sizing:border-box}body{margin:0;background:#111110;color:#fbf7ea;font:16px system-ui;--orange:#ff722f;--grey:#aab6cd;--line:#303e55}main,header,footer{width:min(94%,710px);margin:auto}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:18px 0}header b,h1,h2,h3{font:normal 22px/1.15 O,Impact,sans-serif;letter-spacing:-.5px;margin:0;text-transform:uppercase}header b{font-style:italic}em{color:var(--orange);font-style:inherit}button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);background:#18233a;border-radius:8px;padding:10px;min-width:0}button,select{font-size:14px;font-weight:650;cursor:pointer;min-height:43px}button:active{transform:scale(.97)}button:disabled{opacity:.4}button:hover{border-color:var(--orange)}button:focus-visible,input:focus,textarea:focus{outline:2px solid var(--orange)}.hot,.selected{background:var(--orange);border-color:var(--orange);color:#111110}small,.hint{color:var(--grey);font-size:13px}#saved{font-size:12px;color:#b1ddbc}h1{font-size:clamp(38px,8vw,52px);font-style:italic}.caption{font:bold 11px monospace;color:var(--orange);letter-spacing:1.5px;text-transform:uppercase}.hero{padding:15px 4px 21px}.hero .row{align-items:end;margin:5px 0 14px}.count{font:24px O;white-space:nowrap}.count span{color:var(--grey);font-size:16px}#track{display:flex;gap:3px}#track i{flex:1;height:6px;background:#32415c;border-radius:1px}#track .filled{background:var(--orange)}nav{gap:5px;margin-bottom:14px}nav button{flex:1;font-size:13px;padding:11px 2px}nav .past:not(.selected){color:#9cedbb;border-color:#408563}section{border:1px solid var(--line);background:#101a2e;border-radius:12px;margin-bottom:12px;padding:15px}h2{font-size:24px}h3{font-size:20px}.target{white-space:nowrap;color:var(--orange);font:bold 15px monospace}.sub{margin:9px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:6px}.sub button,.sub select{font-size:13px;padding:6px 10px;min-height:36px}.sets{display:grid;grid-template-columns:24px 1fr 1fr 1.38fr;align-items:center;text-align:center;gap:8px;margin:8px 0}.sets input{width:100%;background:#222f49;font-size:19px;font-weight:bold;padding:10px 3px;text-align:center}.sets input::placeholder{color:#7786a2}.sets label{font:bold 11px monospace;text-transform:uppercase;color:var(--grey)}.sets b{font-size:14px}.recorded b{color:#8bddae}.recorded input{border-color:#447e68}.sets span{font:13px monospace;color:#d0d8e8}.sets span button{padding:6px 2px;width:100%;font-size:12px;min-height:42px;background:none;border:1px dashed #506381}input[type=text],textarea{width:100%;margin-top:6px;font-size:16px}textarea{resize:vertical}.notes{padding:8px 3px 18px}#dock{position:sticky;bottom:0;background:#111110ef;backdrop-filter:blur(12px);z-index:1;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#dock button{min-height:48px}.next{flex:1}footer{border-top:1px solid var(--line);padding:20px 0 44px;flex-wrap:wrap}dialog{color:inherit;background:#101a2e;border:1px solid var(--line);border-radius:16px;width:min(94vw,480px);padding:18px;max-height:86dvh}dialog::backdrop{background:#050913ce}dialog p{line-height:1.5}dialog .row{margin:12px 0}dialog button.wide{width:100%;margin:5px 0;text-align:left}#timer{min-width:100px}.ghost{font-size:13px;margin:0 0 12px;color:#bfccdf}#newdate{color-scheme:dark}#status{color:#ffd19b;font-size:13px}#date{font-weight:bold}#info{line-height:1.5;margin-bottom:12px}#warning{color:#ffae80}#intro{margin:0 0 10px}@media(max-width:430px){header b{font-size:18px}header button,nav button{font-size:12px}section{padding:12px}h2{font-size:21px}.sets{gap:6px}#saved{max-width:76px}.target{font-size:14px}}
+@media(max-width:370px){.sub{flex-wrap:wrap}.sub button,.sub select{padding:6px}.sub small{font-size:12px}.target{font-size:12px}h2{font-size:18px}}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}</style><link rel=stylesheet href="drago.css">
+<link rel="stylesheet" href="rocky.css"><link rel="stylesheet" href="director.css"><header><b id="brand"><em>★</em> DRAGO <i>/</i> LAB</b><span id=saved></span><button onclick="historyList()">Sessions ↗</button></header>
+<main><div class="corners"><a href="#rocky" id="rocky">★ Rocky</a><a href="#drago" id="drago">★ Drago</a></div><div class=poster><div><div class=eyebrow>SPORT SCIENCE &nbsp; / &nbsp; 1985</div><div class=slogan>I MUST<br><span>BREAK YOU.</span></div><div class=stamp>IVAN DRAGO &nbsp; ★ &nbsp; TRAINING LOG</div></div></div><div class=hero><div class=caption id=date></div><div class=row><h1 id=title></h1><div class=count id=count></div></div><div id=track></div></div>
+<nav id=tabs></nav><div class=hint id=info></div><button id=director onclick="switchNotes(true)">Director’s Cut</button><p id=precaution>Keep breathing. Stop if a movement hurts and check with your coach.</p><div id=cards></div>
+<div class=notes><label class=hint>Block notes<textarea id=note rows=2 placeholder="Machine, bench setting, form, reps left…"></textarea></label></div><div id=status role=status></div>
+<div id=dock class=row><button id=back aria-label="Previous block" onclick="move(-1)">←</button><button id=timer onclick="rest()">Rest 90s</button><button class="hot next" id=next onclick="move(1)"></button></div></main>
+<footer><small><span id="edition">DRAGO</span> / Private · This browser only</small><button onclick="download()">Export all CSV ↓</button></footer>
+<dialog id=modal><div class=row><h2 id=heading></h2><button onclick="modal.close()" aria-label="Close">×</button></div><div id=panel></div></dialog>
+<script src="director.js"></script><script>
+const $=id=>document.getElementById(id),modal=$('modal'),key='lk.qualifying.v1'
+const blocks=['Warm-up','Chest','Back','Shoulders','Arms','Core']
+const ex=[
+ ['Leg press',3,'12–15','Machine load'],
+ ['Incline DB press',3,'8–10','Per dumbbell'],
+ ['Push-ups',3,'10–12','Bodyweight'],
+ ['Lat pulldown',3,'8–10','Stack load'],
+ ['Inverted rows',3,'10–12','Bodyweight','Bar height / foot position'],
+ ['Seated DB press',3,'8–10','Per dumbbell'],
+ ['Lateral raises',3,'12–15','Per dumbbell'],
+ ['Incline DB curls',3,'10–12','Per dumbbell'],
+ ['Rope pushdowns',3,'12–15','Stack load'],
+ ['Hanging knee raises',2,'10','Bodyweight'],
+ ['Plank',2,'30 s','Bodyweight'],
+ ['Leg raises',3,'15','Bodyweight']]
+const groups=[[0],[1,2],[3,4],[5,6],[7,8],[9,10,11]]
+const escapeText=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+function today(){let d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function fresh(date=today(),prev){return {date,notes:blocks.map(()=>''),items:ex.map((e,i)=>({unit:prev?.items[i].unit||'lb',setup:'',sets:Array.from({length:e[1]},()=>['',''])}))}}
+let db={sessions:[fresh()],idx:0,b:0},end=0
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+const now=()=>db.sessions[db.idx],prior=()=>db.sessions[db.idx-1],bw=i=>ex[i][3]==='Bodyweight',ok=(i,s)=>s[1]!==''&&(bw(i)||s[0]!=='')
+function total(a,g=ex.map((_,i)=>i)){return g.reduce((n,i)=>n+a.items[i].sets.filter(s=>ok(i,s)).length,0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));$('saved').textContent='Saved locally ✓'}catch{$('saved').textContent='Unsaved · export CSV';$('saved').style.color='orange'}}
+function progress(){
+ let n=total(now()),b=db.b
+ $('count').innerHTML=n+'<span> / 34 sets</span>'
+ $('track').innerHTML=now().items.map((x,i)=>x.sets.map(s=>'<i class="'+(ok(i,s)?'filled':'')+'"></i>').join('')).join('')
+ groups.forEach((g,j)=>$('tab'+j).classList.toggle('past',total(now(),g)===g.reduce((a,i)=>a+ex[i][1],0)))
+ groups[b].forEach(i=>now().items[i].sets.forEach((s,j)=>$('r'+i+'_'+j).classList.toggle('recorded',ok(i,s))))
+ $('status').textContent=groups[b].some(i=>!bw(i)&&now().items[i].sets.some(s=>!!s[0]!==!!s[1]))?'Partial sets saved. Enter both weight and reps to count them.':''
+}
+function row(i,j){
+ let v=now().items[i].sets[j],last=prior()?.items[i],s=last?.sets[j],seconds=i===10
+ let target=s&&ok(i,s)?(bw(i)?s[1]+(seconds?' s':' reps'):s[0]+last.unit+' × '+s[1]):'—'
+ let input=k=>`<input type=number min=0 step="${k?1:'any'}" inputmode="${k?'numeric':'decimal'}" placeholder="–" aria-label="${ex[i][0]} set ${j+1} ${k?(seconds?'seconds':'reps'):'weight'}" value="${v[k]}" oninput="record(this,${i},${j},${k})">`
+ return `<div class=sets id="r${i}_${j}"><b>${j+1}</b>${bw(i)?'<small>BW</small>':input(0)}${input(1)}<span>${target}</span></div>`
+}
+function record(el,i,j,k){let n=el.valueAsNumber;if(!el.validity.valid||n<0||k&&n%1)el.value='';now().items[i].sets[j][k]=el.value;save();progress()}
+function card(i){
+ let [name,num,range,desc,setup]=ex[i],item=now().items[i],prev=prior()?.items[i]
+ return `<section><div class=row><h2>${name}</h2><span class=target>${num} × ${range}</span></div>
+ <div class=sub><small>${desc}</small>${bw(i)?'':`<button onclick="repeatLoad(${i})">Fill weight ↓</button><select aria-label="${name} unit" onchange="now().items[${i}].unit=this.value;save()"><option ${item.unit==='lb'?'selected':''}>lb</option><option ${item.unit==='kg'?'selected':''}>kg</option></select>`}</div>
+ ${setup?`<label class=hint>${setup}<input type=text placeholder="e.g. rack hole 8" value="${escapeText(item.setup)}" oninput="now().items[${i}].setup=this.value;save()"></label><p class=hint>Last setup · ${escapeText(prev?.setup||'—')}</p>`:''}
+ ${cue(i)}<div class=sets><label>#</label><label>Load</label><label>${i===10?'Sec':'Reps'}</label><label>Last time</label></div>${item.sets.map((_,j)=>row(i,j)).join('')}</section>`
+}
+function repeatLoad(i){let rows=now().items[i].sets,load=rows.find(s=>s[0]!=='')?.[0];if(load===undefined){$('r'+i+'_0').querySelector('input').focus();$('status').textContent='Enter one weight first. Fill weight copies it to empty sets only.';return}rows.forEach(s=>{if(!s[0])s[0]=load});save();render()}
+function render(){stopTrack();
+ let b=db.b
+ $('date').textContent='SESSION '+String(db.idx+1).padStart(2,'0')+'  /  '+now().date
+ $('title').innerHTML='<em>0'+(b+1)+'</em> '+blocks[b]
+ $('tabs').innerHTML=blocks.map((l,j)=>'<button id=tab'+j+' class="'+(j===b?'selected':'')+'" onclick="jump('+j+')">'+['Warm-up','Chest','Back','Delts','Arms','Core'][j]+'</button>').join('')
+ $('info').textContent=b===0?'Three progressively heavier warm-up sets. Record the load shown on the machine.':b===5?'Log planks in seconds. Confirm the final leg-raise pairing with your coach.':'Superset '+b+' · Alternate the two exercises for 3 rounds. Rest after each pair.'
+ $('cards').innerHTML=groups[b].map(card).join('')
+ $('note').value=now().notes[b];$('back').disabled=!b;$('next').textContent=b===5?'Review workout ↗':blocks[b+1]+' →'
+ progress()
+}
+$('note').oninput=e=>{now().notes[db.b]=e.target.value;save()}
+function jump(b){db.b=b;save();render();scrollTo(0,0)}
+function move(k){if(db.b+k===6)review();else jump(db.b+k)}
+function tick(){let n=Math.ceil((end-Date.now())/1000);$('timer').textContent=n>0?'■ '+n+'s':end?'Ready ✓':'Rest 90s'}
+function rest(){end=end>Date.now()?0:Date.now()+90000;tick()}
+setInterval(tick,500)
+function show(h,html){$('heading').textContent=h;$('panel').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function review(){show((document.body.classList.contains('rocky')?'Scorecard / ':'Lab report / ')+(db.idx+1)+' · '+total(now())+'/34',groups.map((g,b)=>'<button class=wide onclick="modal.close();jump('+b+')">'+blocks[b]+' · '+total(now(),g)+' of '+g.reduce((n,i)=>n+ex[i][1],0)+' sets</button>').join('')+'<p>Each entry saves as you go. Blank sets can stay blank.</p><button onclick="download()">Export all CSV ↓</button> <button class=hot onclick="historyList()">Sessions →</button>')}
+function historyList(){show('Sessions','<p>Each new workout starts blank. Last time shows your previous session in entry order.</p>'+db.sessions.map((s,i)=>'<button class="wide '+(db.idx===i?'selected':'')+'" onclick="selectSession('+i+')">#'+(i+1)+' · '+s.date+' · '+total(s)+'/34 sets</button>').reverse().join('')+'<div class=row><input type=date aria-label="Session date" id=newdate value="'+today()+'"><button class=hot onclick="create()">New session +</button></div><button onclick="redate()">Change selected session date</button><p class=hint>Session dates use your device’s local time. This log stays on this browser. Export regularly for a backup.</p>')}
+function selectSession(i){db.idx=i;end=0;tick();modal.close();jump(0)}
+function create(){let date=$('newdate').value;if(!date)return;let a=db.sessions;if(!a.at(-1).items.some(x=>x.setup||x.sets.some(s=>s.some(Boolean)))&&!a.at(-1).notes.some(Boolean)){a.at(-1).date=date}else a.push(fresh(date,a.at(-1)));a.at(-1).dated=true;selectSession(a.length-1)}
+function redate(){now().dated=true;if($('newdate').value)now().date=$('newdate').value;save();render();historyList()}
+function download(){
+ let rows=[['Session','Date','Block','Exercise','Set','Target','Weight','Unit','Reps','Seconds','Setup','Block notes']]
+ db.sessions.forEach((s,k)=>groups.forEach((g,b)=>g.forEach(i=>s.items[i].sets.forEach(([load,reps],j)=>rows.push([k+1,s.date,blocks[b],ex[i][0],j+1,ex[i][2],load,bw(i)?'BW':s.items[i].unit,i===10?'':reps,i===10?reps:'',s.items[i].setup,s.notes[b]])))))
+ let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=(document.body.classList.contains('rocky')?'Rocky-Log-':'Drago-Log-')+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+if(!now().dated&&!total(now())&&!now().items.some(x=>x.sets.some(s=>s.some(Boolean)))&&!now().notes.some(Boolean)&&!now().items.some(x=>x.setup))now().date=today()
+render();save();switchNotes(false)
+</script><script defer src="corners.js"></script></html>

@@ -1,0 +1,15 @@
+.corners{display:flex;gap:4px;margin:0 0 8px}.corners a{flex:1;text-decoration:none;text-align:center;padding:8px;color:#fff2d1;background:#262622;text-transform:uppercase;font:15px O;letter-spacing:2px;border-radius:3px}
+.corners a[aria-current=page]{background:#c22820;color:white}.corners #rocky[aria-current=page]{background:#fac148;color:#0b2237}
+body.rocky{--orange:#ffc54e;--red:#b42120;--grey:#bccadc;--line:#415872;color:#fff4d7;background:#0d2034}
+.rocky .poster{background:#0a1b2b;border-top-color:#ffc54e;border-bottom:3px solid #c63127}
+.rocky .poster:before{background-image:linear-gradient(90deg,#091b2b 4%,#091b2b 37%,transparent 62%),url(rocky.png)}
+.rocky .slogan span,.rocky section .target,.rocky header em{color:#ffc54e}
+.rocky .slogan{transform:skew(-9deg);text-shadow:2px 2px #0d2034}
+.rocky header b{font-style:italic}.rocky header i{color:#ed5246}
+.rocky button,.rocky select,.rocky textarea,.rocky input,.rocky dialog,.rocky .corners a:not([aria-current=page]){background:#19334c;border-color:#466078}
+.rocky section{background:#112943;border-color:#314b63;border-top:3px solid #fff1ce}
+.rocky .sets input{background:#203d5a;border-color:#405f7b}.rocky .sets input::placeholder{color:#9eb0bd}.rocky .recorded input{border-color:#efb544;background:#162f47}.rocky .recorded b{color:#ffc54e}
+.rocky .selected,.rocky .hot{background:#f9bd42;color:#11253a;border-color:#fac148}
+.rocky #dock{background:#0d2034f5}.rocky #track i{background:#38516a}.rocky #track .filled{background:#ffc54e}
+.rocky #timer{background:#b72c25;border-color:#e44137}.rocky .caption{color:#f9cd72}
+.rocky button:hover{border-color:#f9bd42}

@@ -1,0 +1,18 @@
+body{--orange:#ff493a;--line:#44433d;--grey:#c2bfb4;background:#111110;color:#fff7e4;--cream:#f6efd9;--red:#d92a1d}
+header{padding:10px 1px}header b{font-style:normal;letter-spacing:.1px}header i{font-style:normal;color:#8b8678}header em{font-size:23px;vertical-align:1px}#saved{font:11px monospace;text-transform:uppercase;letter-spacing:.2px;color:#d2d8b7}
+button,input,textarea,select,dialog{border-radius:3px;background:#242421;color:#fff7e4}
+button{font-weight:700}button:focus-visible,input:focus,textarea:focus{outline-color:#ff6252}
+.poster{position:relative;isolation:isolate;background:#100f0e;overflow:hidden;border-top:3px solid var(--red);border-bottom:1px solid #494538;padding:16px 5%;display:flex;align-items:center;min-height:clamp(138px,34vw,231px)}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100f0e 0%,#100f0e 36%,transparent 59%),url(drago.png) right center/auto 100% no-repeat}
+.eyebrow,.stamp{font:bold clamp(8px,1.6vw,11px) monospace;letter-spacing:1.3px;color:var(--cream)}
+.slogan{font:clamp(34px,8.6vw,65px)/1 O;letter-spacing:-.04em;transform:skew(-8deg);margin:7px 0 13px 3px}.slogan span{color:#ff4433}.stamp{font-size:clamp(7px,1.48vw,10px);letter-spacing:1px}
+.hero{padding:16px 0 12px}.hero .row{margin:4px 0 12px}h1{font-size:clamp(32px,7.8vw,42px);font-style:normal}.caption{color:#d3cbb7}.count{font-family:monospace;font-weight:bold}#track i{height:7px;border-radius:0;background:#47453f}
+.hot,.selected{background:var(--red);border-color:var(--red);color:white}
+nav button{font-family:O;font-weight:normal;letter-spacing:.35px;text-transform:uppercase;font-size:14px;min-height:44px;padding:6px 0}
+nav .past:not(.selected){border-color:#cdc6af;color:var(--cream)}
+section{background:#1a1a18;border-color:#393832;border-radius:3px;border-top:3px solid var(--cream)}
+section .row{gap:6px}section .target{color:#ff7364}section h2{letter-spacing:0}
+.sets input{background:#2a2926;color:white;border-color:#54534d;font-family:monospace}.sets input::placeholder{color:#a9a596}
+.sets span,.ghost{color:var(--cream)}.sets .recorded input,.recorded input{background:#282f21;border-color:#8f9c74}.sets .recorded b,.recorded b{color:#c7e398}#dock{background:#111110f5}#timer{font-family:monospace;color:var(--cream)}
+dialog{background:#191917;border-top:4px solid var(--red)}
+@media(max-width:400px){.poster{padding:12px 4%}.eyebrow,.stamp{letter-spacing:.4px}.poster:before{background-position:center,right -14px center}.slogan{font-size:8.7vw}nav button{font-size:12px}}
